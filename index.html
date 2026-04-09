@@ -1,0 +1,1641 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sole & Style Cluj — Magazin Încălțăminte</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,300;0,400;0,600;0,700;0,900;1,400&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #fafaf8;
+      color: #1a1a1a;
+      overflow-x: hidden;
+    }
+
+    /* ===== DEMO BANNER ===== */
+    #demo-banner {
+      background: linear-gradient(135deg, #1e3a5f, #2563eb);
+      color: white;
+      text-align: center;
+      padding: 12px 20px;
+      font-size: 14px;
+      font-family: sans-serif;
+      position: sticky;
+      top: 0;
+      z-index: 99999;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    }
+
+    /* ===== CSS VARIABLES ===== */
+    :root {
+      --bg: #fafaf8;
+      --bg-dark: #0f0f0f;
+      --accent: #c8973a;
+      --accent-dark: #a07428;
+      --accent-light: #f0d080;
+      --text: #1a1a1a;
+      --text-light: #666;
+      --text-xlight: #999;
+      --surface: #ffffff;
+      --surface2: #f4f1ec;
+      --border: #e8e2d9;
+      --shadow: 0 4px 24px rgba(0,0,0,0.08);
+      --shadow-lg: 0 12px 48px rgba(0,0,0,0.14);
+      --radius: 12px;
+      --radius-lg: 20px;
+      --transition: 0.3s cubic-bezier(0.4,0,0.2,1);
+    }
+
+    /* ===== TYPOGRAPHY ===== */
+    h1, h2, h3, h4 { font-family: 'Raleway', sans-serif; font-weight: 700; line-height: 1.2; }
+    h1 { font-size: clamp(2.2rem, 5vw, 4rem); }
+    h2 { font-size: clamp(1.8rem, 3.5vw, 2.8rem); }
+    h3 { font-size: clamp(1.1rem, 2vw, 1.4rem); }
+    p { line-height: 1.7; color: var(--text-light); }
+    a { text-decoration: none; color: inherit; }
+
+    /* ===== UTILITY ===== */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    .section { padding: 90px 0; }
+    .section-sm { padding: 60px 0; }
+    .badge {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 14px;
+    }
+    .section-label {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+    .section-label h2 { color: var(--text); margin-bottom: 12px; }
+    .section-label p { max-width: 540px; margin: 0 auto; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 32px;
+      border-radius: 50px;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: none;
+      transition: var(--transition);
+      text-decoration: none;
+      letter-spacing: 0.02em;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover {
+      background: var(--accent-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(200,151,58,0.35);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--accent);
+      border: 2px solid var(--accent);
+    }
+    .btn-outline:hover {
+      background: var(--accent);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+    .btn-white {
+      background: #fff;
+      color: var(--text);
+    }
+    .btn-white:hover {
+      background: var(--accent);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    /* ===== SCROLL REVEAL ===== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* ===== NAVIGATION ===== */
+    nav {
+      position: fixed;
+      top: 40px; /* below demo banner */
+      left: 0; right: 0;
+      z-index: 9000;
+      transition: var(--transition);
+    }
+    nav.scrolled {
+      top: 0;
+      background: rgba(255,255,255,0.97);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 24px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .nav-logo {
+      font-family: 'Raleway', sans-serif;
+      font-weight: 900;
+      font-size: 1.5rem;
+      color: var(--bg-dark);
+      letter-spacing: -0.02em;
+    }
+    .nav-logo span { color: var(--accent); }
+    nav.hero-transparent .nav-logo { color: #fff; }
+    nav.hero-transparent .nav-logo span { color: var(--accent-light); }
+    nav.hero-transparent .nav-links a { color: rgba(255,255,255,0.85); }
+    nav.hero-transparent .nav-links a:hover { color: var(--accent-light); }
+    nav.hero-transparent .nav-cta { background: rgba(255,255,255,0.15); color: #fff; border: 1.5px solid rgba(255,255,255,0.4); }
+    nav.hero-transparent .nav-cta:hover { background: var(--accent); border-color: var(--accent); }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text);
+      transition: color var(--transition);
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -3px; left: 0; right: 0;
+      height: 2px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transition: transform var(--transition);
+      border-radius: 2px;
+    }
+    .nav-links a:hover { color: var(--accent); }
+    .nav-links a:hover::after { transform: scaleX(1); }
+    .nav-cta {
+      padding: 10px 24px;
+      background: var(--accent);
+      color: #fff;
+      border-radius: 50px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: var(--transition);
+      border: 1.5px solid transparent;
+    }
+    .nav-cta:hover {
+      background: var(--accent-dark);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(200,151,58,0.3);
+    }
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .nav-hamburger span {
+      display: block;
+      width: 24px; height: 2px;
+      background: var(--text);
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+    nav.hero-transparent .nav-hamburger span { background: #fff; }
+
+    /* ===== HERO ===== */
+    #hero {
+      min-height: 100vh;
+      background: linear-gradient(145deg, #0f0f0f 0%, #1a1209 40%, #2a1f08 100%);
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg-pattern {
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 20% 80%, rgba(200,151,58,0.12) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(200,151,58,0.08) 0%, transparent 50%),
+        radial-gradient(circle at 50% 50%, rgba(200,151,58,0.04) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-grid-lines {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(200,151,58,0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(200,151,58,0.06) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 120px 24px 80px;
+    }
+    .hero-text .badge { background: rgba(200,151,58,0.2); color: var(--accent-light); border: 1px solid rgba(200,151,58,0.3); }
+    .hero-text h1 { color: #fff; margin-bottom: 20px; }
+    .hero-text h1 em { font-style: italic; color: var(--accent); font-weight: 300; }
+    .hero-text p { color: rgba(255,255,255,0.65); font-size: 1.05rem; margin-bottom: 36px; max-width: 480px; }
+    .hero-buttons { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 48px; }
+    .hero-stats {
+      display: flex;
+      gap: 36px;
+      flex-wrap: wrap;
+    }
+    .hero-stat { text-align: left; }
+    .hero-stat-number {
+      font-family: 'Raleway', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: var(--accent);
+      line-height: 1;
+    }
+    .hero-stat-label {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.5);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-top: 4px;
+    }
+    .hero-visual {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 12px;
+      height: 480px;
+    }
+    .hero-photo {
+      border-radius: var(--radius);
+      display: flex;
+      align-items: flex-end;
+      padding: 14px;
+      overflow: hidden;
+      position: relative;
+      transition: transform var(--transition);
+    }
+    .hero-photo:hover { transform: scale(1.02); }
+    .hero-photo:nth-child(1) {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      grid-row: span 2;
+    }
+    .hero-photo:nth-child(2) { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+    .hero-photo:nth-child(3) { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); }
+    .hero-photo-label {
+      background: rgba(0,0,0,0.5);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      font-size: 0.75rem;
+      padding: 6px 10px;
+      border-radius: 6px;
+      position: absolute;
+      bottom: 14px; left: 14px;
+    }
+    .hero-badge-promo {
+      position: absolute;
+      top: -10px; right: -10px;
+      background: var(--accent);
+      color: #fff;
+      font-family: 'Raleway', sans-serif;
+      font-weight: 900;
+      font-size: 0.85rem;
+      padding: 8px 12px;
+      border-radius: 10px;
+      text-align: center;
+      box-shadow: 0 4px 16px rgba(200,151,58,0.4);
+      animation: pulse-promo 2.5s ease-in-out infinite;
+    }
+    @keyframes pulse-promo {
+      0%, 100% { transform: scale(1); box-shadow: 0 4px 16px rgba(200,151,58,0.4); }
+      50% { transform: scale(1.05); box-shadow: 0 6px 24px rgba(200,151,58,0.6); }
+    }
+
+    /* ===== COLLECTIONS ===== */
+    #colectii { background: var(--surface2); }
+    .collections-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .collection-card {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+      transition: transform var(--transition), box-shadow var(--transition);
+      aspect-ratio: 3/4;
+    }
+    .collection-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-lg);
+    }
+    .collection-card:first-child {
+      grid-row: span 2;
+      aspect-ratio: auto;
+    }
+    .collection-bg {
+      position: absolute;
+      inset: 0;
+      transition: transform 0.5s ease;
+    }
+    .collection-card:hover .collection-bg { transform: scale(1.06); }
+    .collection-card:nth-child(1) .collection-bg { background: linear-gradient(160deg, #1a0a2e 0%, #7c3aed 100%); }
+    .collection-card:nth-child(2) .collection-bg { background: linear-gradient(160deg, #0f2027 0%, #203a43 50%, #2c5364 100%); }
+    .collection-card:nth-child(3) .collection-bg { background: linear-gradient(160deg, #1f0a05 0%, #c34a00 100%); }
+    .collection-card:nth-child(4) .collection-bg { background: linear-gradient(160deg, #0a2818 0%, #1a7f5a 100%); }
+    .collection-card:nth-child(5) .collection-bg { background: linear-gradient(160deg, #1a0505 0%, #9b2335 100%); }
+    .collection-icon {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -60%);
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      opacity: 0.3;
+      transition: opacity var(--transition), transform var(--transition);
+    }
+    .collection-card:hover .collection-icon { opacity: 0.5; transform: translate(-50%, -65%); }
+    .collection-info {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 28px 24px;
+      background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 100%);
+      color: #fff;
+    }
+    .collection-info h3 { font-size: 1.2rem; margin-bottom: 4px; }
+    .collection-info p { font-size: 0.82rem; color: rgba(255,255,255,0.7); margin-bottom: 10px; }
+    .collection-info .collection-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--accent-light);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: var(--transition);
+    }
+    .collection-card:hover .collection-cta { opacity: 1; transform: translateY(0); }
+    .collection-badge {
+      position: absolute;
+      top: 16px; right: 16px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 20px;
+      text-transform: uppercase;
+    }
+
+    /* ===== FEATURED PRODUCTS ===== */
+    #produse { background: var(--surface); }
+    .products-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 48px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      padding: 10px 24px;
+      border-radius: 50px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1.5px solid var(--border);
+      background: transparent;
+      color: var(--text-light);
+      transition: var(--transition);
+      font-family: 'Poppins', sans-serif;
+    }
+    .tab-btn.active, .tab-btn:hover {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+    .product-card {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      transition: transform var(--transition), box-shadow var(--transition);
+      position: relative;
+    }
+    .product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+      border-color: transparent;
+    }
+    .product-image {
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .product-card:nth-child(1) .product-image { background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%); }
+    .product-card:nth-child(2) .product-image { background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%); }
+    .product-card:nth-child(3) .product-image { background: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%); }
+    .product-card:nth-child(4) .product-image { background: linear-gradient(135deg, #d4fc79 0%, #96e6a1 100%); }
+    .product-wishlist {
+      position: absolute;
+      top: 12px; right: 12px;
+      width: 36px; height: 36px;
+      background: rgba(255,255,255,0.9);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      cursor: pointer;
+      opacity: 0;
+      transition: var(--transition);
+    }
+    .product-card:hover .product-wishlist { opacity: 1; }
+    .product-tag {
+      position: absolute;
+      top: 12px; left: 12px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      text-transform: uppercase;
+    }
+    .product-tag.sale { background: #e53e3e; }
+    .product-tag.new { background: #38a169; }
+    .product-info { padding: 16px 18px 20px; }
+    .product-brand {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .product-name { font-size: 0.95rem; font-weight: 600; color: var(--text); margin-bottom: 6px; }
+    .product-colors {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .color-dot {
+      width: 14px; height: 14px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      cursor: pointer;
+    }
+    .product-price-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .product-price {
+      font-family: 'Raleway', sans-serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--text);
+    }
+    .product-price-old {
+      font-size: 0.82rem;
+      color: var(--text-xlight);
+      text-decoration: line-through;
+      margin-left: 6px;
+    }
+    .product-add {
+      width: 36px; height: 36px;
+      background: var(--accent);
+      border-radius: 50%;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 1.2rem;
+      transition: var(--transition);
+    }
+    .product-add:hover {
+      background: var(--accent-dark);
+      transform: rotate(90deg) scale(1.1);
+    }
+
+    /* ===== BRANDS ===== */
+    #branduri { background: var(--bg-dark); overflow: hidden; }
+    .brands-header { text-align: center; margin-bottom: 48px; }
+    .brands-header h2 { color: #fff; }
+    .brands-header p { color: rgba(255,255,255,0.5); }
+    .brands-marquee-wrap {
+      position: relative;
+    }
+    .brands-marquee-wrap::before,
+    .brands-marquee-wrap::after {
+      content: '';
+      position: absolute;
+      top: 0; bottom: 0;
+      width: 120px;
+      z-index: 2;
+      pointer-events: none;
+    }
+    .brands-marquee-wrap::before { left: 0; background: linear-gradient(to right, #0f0f0f, transparent); }
+    .brands-marquee-wrap::after { right: 0; background: linear-gradient(to left, #0f0f0f, transparent); }
+    .brands-marquee {
+      display: flex;
+      gap: 40px;
+      animation: marquee 22s linear infinite;
+      width: max-content;
+    }
+    .brands-marquee:hover { animation-play-state: paused; }
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .brand-item {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 32px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.04);
+      white-space: nowrap;
+      font-family: 'Raleway', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      color: rgba(255,255,255,0.4);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      transition: var(--transition);
+      cursor: pointer;
+      min-width: 160px;
+    }
+    .brand-item:hover {
+      color: var(--accent-light);
+      border-color: rgba(200,151,58,0.3);
+      background: rgba(200,151,58,0.06);
+    }
+
+    /* ===== PROMO BANNER ===== */
+    #promo {
+      background: linear-gradient(135deg, var(--accent) 0%, #a07428 100%);
+      padding: 70px 0;
+    }
+    .promo-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+    .promo-text h2 { color: #fff; margin-bottom: 10px; }
+    .promo-text p { color: rgba(255,255,255,0.8); max-width: 460px; }
+    .promo-badge-big {
+      font-family: 'Raleway', sans-serif;
+      font-weight: 900;
+      font-size: 4rem;
+      color: rgba(255,255,255,0.2);
+      line-height: 1;
+    }
+
+    /* ===== DESPRE NOI ===== */
+    #despre { background: var(--surface2); }
+    .despre-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 72px;
+      align-items: center;
+    }
+    .despre-visual {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .despre-photo {
+      border-radius: var(--radius-lg);
+      aspect-ratio: 4/5;
+      display: flex;
+      align-items: flex-end;
+      padding: 16px;
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.8);
+      position: relative;
+      overflow: hidden;
+      transition: transform var(--transition);
+    }
+    .despre-photo:hover { transform: scale(1.02); }
+    .despre-photo:nth-child(1) { background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); margin-top: 28px; }
+    .despre-photo:nth-child(2) { background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); }
+    .despre-photo:nth-child(3) { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); }
+    .despre-photo:nth-child(4) { background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%); margin-top: -28px; }
+    .despre-photo-label {
+      background: rgba(0,0,0,0.4);
+      backdrop-filter: blur(6px);
+      color: #fff;
+      font-size: 0.72rem;
+      padding: 5px 10px;
+      border-radius: 6px;
+    }
+    .despre-content .badge { }
+    .despre-content h2 { color: var(--text); margin-bottom: 18px; }
+    .despre-content > p { margin-bottom: 28px; }
+    .despre-features { display: flex; flex-direction: column; gap: 18px; margin-bottom: 36px; }
+    .feature-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+    .feature-icon {
+      width: 44px; height: 44px;
+      background: rgba(200,151,58,0.12);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+      border: 1px solid rgba(200,151,58,0.2);
+    }
+    .feature-text h4 { font-size: 0.95rem; font-weight: 600; color: var(--text); margin-bottom: 2px; }
+    .feature-text p { font-size: 0.85rem; margin: 0; }
+
+    /* ===== SERVICII / AVANTAJE ===== */
+    #avantaje { background: var(--surface); }
+    .avantaje-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+    .avantaj-card {
+      background: var(--surface2);
+      border-radius: var(--radius-lg);
+      padding: 32px 24px;
+      text-align: center;
+      border: 1px solid var(--border);
+      transition: transform var(--transition), box-shadow var(--transition), background var(--transition);
+    }
+    .avantaj-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow);
+      background: #fff;
+      border-color: rgba(200,151,58,0.3);
+    }
+    .avantaj-icon {
+      font-size: 2.4rem;
+      margin-bottom: 16px;
+      display: block;
+    }
+    .avantaj-card h3 { font-size: 1.05rem; color: var(--text); margin-bottom: 8px; }
+    .avantaj-card p { font-size: 0.85rem; }
+
+    /* ===== RECENZII ===== */
+    #recenzii { background: var(--surface2); }
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .review-card {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      border: 1px solid var(--border);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .review-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+    }
+    .review-stars { color: var(--accent); font-size: 1rem; margin-bottom: 14px; letter-spacing: 2px; }
+    .review-text { font-size: 0.9rem; line-height: 1.7; color: var(--text-light); margin-bottom: 20px; font-style: italic; }
+    .review-author { display: flex; align-items: center; gap: 12px; }
+    .review-avatar {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1rem;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .review-avatar.av1 { background: linear-gradient(135deg, #667eea, #764ba2); }
+    .review-avatar.av2 { background: linear-gradient(135deg, #f093fb, #f5576c); }
+    .review-avatar.av3 { background: linear-gradient(135deg, #4facfe, #00f2fe); }
+    .review-author-info { }
+    .review-author-name { font-weight: 600; font-size: 0.9rem; color: var(--text); }
+    .review-author-label { font-size: 0.78rem; color: var(--text-xlight); }
+
+    /* ===== PROGRAM ===== */
+    #program { background: var(--bg-dark); }
+    .program-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+    .program-text h2 { color: #fff; margin-bottom: 14px; }
+    .program-text p { color: rgba(255,255,255,0.55); margin-bottom: 32px; }
+    .program-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .program-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 20px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+    .program-day { font-size: 0.9rem; color: rgba(255,255,255,0.7); }
+    .program-hours { font-weight: 600; font-size: 0.9rem; color: var(--accent-light); }
+    .program-hours.closed { color: rgba(255,255,255,0.3); }
+    .program-contact {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+    }
+    .program-contact h3 { color: #fff; margin-bottom: 24px; font-size: 1.2rem; }
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .contact-item:last-child { border-bottom: none; }
+    .contact-icon {
+      width: 40px; height: 40px;
+      border-radius: 10px;
+      background: rgba(200,151,58,0.12);
+      border: 1px solid rgba(200,151,58,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+    .contact-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: rgba(255,255,255,0.35); margin-bottom: 2px; }
+    .contact-value { font-size: 0.92rem; color: rgba(255,255,255,0.85); font-weight: 500; }
+
+    /* ===== MAPS ===== */
+    #harta { background: var(--surface); }
+    .map-container {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border);
+    }
+
+    /* ===== NEWSLETTER ===== */
+    #newsletter {
+      background: linear-gradient(135deg, #1a1209 0%, #0f0f0f 100%);
+      padding: 80px 0;
+    }
+    .newsletter-inner { text-align: center; max-width: 520px; margin: 0 auto; }
+    .newsletter-inner h2 { color: #fff; margin-bottom: 12px; }
+    .newsletter-inner p { color: rgba(255,255,255,0.5); margin-bottom: 32px; }
+    .newsletter-form { display: flex; gap: 12px; }
+    .newsletter-form input {
+      flex: 1;
+      padding: 14px 20px;
+      border-radius: 50px;
+      border: 1.5px solid rgba(255,255,255,0.1);
+      background: rgba(255,255,255,0.06);
+      color: #fff;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color var(--transition);
+    }
+    .newsletter-form input::placeholder { color: rgba(255,255,255,0.3); }
+    .newsletter-form input:focus { border-color: var(--accent); }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: #080808;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding: 60px 0 28px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 48px;
+    }
+    .footer-brand .nav-logo { font-size: 1.6rem; display: block; margin-bottom: 14px; color: #fff; }
+    .footer-brand p { font-size: 0.85rem; color: rgba(255,255,255,0.4); line-height: 1.7; margin-bottom: 24px; }
+    .footer-social { display: flex; gap: 12px; }
+    .social-link {
+      width: 38px; height: 38px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      transition: var(--transition);
+    }
+    .social-link:hover { background: var(--accent); border-color: var(--accent); transform: translateY(-2px); }
+    .footer-col h4 {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: rgba(255,255,255,0.35);
+      margin-bottom: 18px;
+    }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-links a {
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.55);
+      transition: color var(--transition);
+    }
+    .footer-links a:hover { color: var(--accent-light); }
+    .footer-bottom {
+      padding-top: 24px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .footer-bottom p { font-size: 0.8rem; color: rgba(255,255,255,0.25); margin: 0; }
+
+    /* ===== CART FLOATING ===== */
+    .cart-fab {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      width: 54px; height: 54px;
+      background: var(--accent);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      box-shadow: 0 6px 24px rgba(200,151,58,0.4);
+      cursor: pointer;
+      z-index: 8000;
+      transition: transform var(--transition);
+      border: none;
+    }
+    .cart-fab:hover { transform: scale(1.08); }
+    .cart-count {
+      position: absolute;
+      top: -4px; right: -4px;
+      width: 20px; height: 20px;
+      background: #e53e3e;
+      border-radius: 50%;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #080808;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1024px) {
+      .collections-grid { grid-template-columns: 1fr 1fr; }
+      .collection-card:first-child { grid-row: span 1; aspect-ratio: 3/4; }
+      .products-grid { grid-template-columns: repeat(2, 1fr); }
+      .avantaje-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      nav { top: 40px; }
+    }
+    @media (max-width: 768px) {
+      .hero-content { grid-template-columns: 1fr; padding: 100px 24px 60px; gap: 40px; }
+      .hero-visual { display: none; }
+      .hero-content { text-align: center; }
+      .hero-buttons { justify-content: center; }
+      .hero-stats { justify-content: center; }
+      .collections-grid { grid-template-columns: 1fr; }
+      .products-grid { grid-template-columns: repeat(2, 1fr); }
+      .despre-inner { grid-template-columns: 1fr; }
+      .despre-visual { display: grid; }
+      .reviews-grid { grid-template-columns: 1fr; }
+      .program-inner { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .nav-links { display: none; }
+      .nav-hamburger { display: flex; }
+      nav.hero-transparent .nav-hamburger span { background: #fff; }
+      .newsletter-form { flex-direction: column; }
+      nav { top: 40px; }
+    }
+    @media (max-width: 480px) {
+      .products-grid { grid-template-columns: 1fr; }
+      .avantaje-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+      .promo-inner { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- DEMO BANNER -->
+<div id="demo-banner">
+  🌐 <strong>Site demo</strong> — Acesta este un exemplu de cum ar putea arăta site-ul afacerii dvs.
+  &nbsp;|&nbsp;
+  <span style="opacity:0.85;">Design personalizat · Livrat în 3-5 zile · Prețuri accesibile</span>
+</div>
+
+<!-- NAVIGATION -->
+<nav id="main-nav" class="hero-transparent">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">Sole<span>&</span>Style</a>
+    <ul class="nav-links">
+      <li><a href="#colectii">Colecții</a></li>
+      <li><a href="#produse">Produse</a></li>
+      <li><a href="#branduri">Branduri</a></li>
+      <li><a href="#despre">Despre Noi</a></li>
+      <li><a href="#program">Contact</a></li>
+    </ul>
+    <a href="#produse" class="nav-cta">Cumpără Acum</a>
+    <div class="nav-hamburger" id="hamburger" aria-label="Meniu">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-grid-lines"></div>
+  <div class="hero-content">
+    <div class="hero-text">
+      <div class="badge">Colecție Primăvară 2026</div>
+      <h1>Pasul perfect<br>spre <em>stil</em></h1>
+      <p>Descoperă cea mai nouă colecție de încălțăminte pentru femei, bărbați și copii. Calitate premium, design modern, prețuri corecte — direct în inima Clujului.</p>
+      <div class="hero-buttons">
+        <a href="#colectii" class="btn btn-primary">Explorează Colecțiile →</a>
+        <a href="#despre" class="btn btn-white">Despre Noi</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="hero-stat-number" data-count="2400">0</div>
+          <div class="hero-stat-label">Modele în stoc</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-number" data-count="14">0</div>
+          <div class="hero-stat-label">Ani experiență</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-number" data-count="9800">0</div>
+          <div class="hero-stat-label">Clienți mulțumiți</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-photo" style="position:relative;">
+        <div class="hero-badge-promo">-30%<br><small>Damă</small></div>
+        <span class="hero-photo-label">📷 Colecție Damă</span>
+      </div>
+      <div class="hero-photo"><span class="hero-photo-label">📷 Sport & Casual</span></div>
+      <div class="hero-photo"><span class="hero-photo-label">📷 Colecție Bărbați</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- AVANTAJE RAPIDE -->
+<section id="avantaje" class="section-sm">
+  <div class="container">
+    <div class="avantaje-grid">
+      <div class="avantaj-card reveal">
+        <span class="avantaj-icon">🚚</span>
+        <h3>Livrare Rapidă</h3>
+        <p>Livrare în Cluj în aceeași zi. La nivel național în 24-48 ore prin curier.</p>
+      </div>
+      <div class="avantaj-card reveal reveal-delay-1">
+        <span class="avantaj-icon">↩️</span>
+        <h3>Retur 30 de Zile</h3>
+        <p>Nu ți se potrivesc? Returnează gratuit în 30 de zile, fără întrebări.</p>
+      </div>
+      <div class="avantaj-card reveal reveal-delay-2">
+        <span class="avantaj-icon">✅</span>
+        <h3>Produse Autentice</h3>
+        <p>Lucrăm exclusiv cu furnizori certificați. Garantăm autenticitatea fiecărui produs.</p>
+      </div>
+      <div class="avantaj-card reveal reveal-delay-3">
+        <span class="avantaj-icon">💳</span>
+        <h3>Plată Flexibilă</h3>
+        <p>Card, numerar, rate fără dobândă prin partenerii noștri financiari.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COLECTII -->
+<section id="colectii" class="section">
+  <div class="container">
+    <div class="section-label reveal">
+      <div class="badge">Colecțiile Noastre</div>
+      <h2>Găsește stilul tău</h2>
+      <p>De la eleganță clasică la confort sportiv — avem tot ce ai nevoie pentru fiecare ocazie.</p>
+    </div>
+    <div class="collections-grid">
+      <div class="collection-card reveal">
+        <div class="collection-bg"></div>
+        <span class="collection-icon">👠</span>
+        <div class="collection-badge">Bestseller</div>
+        <div class="collection-info">
+          <h3>Pantofi Damă</h3>
+          <p>Eleganță și confort în fiecare pas · 189 – 389 RON</p>
+          <span class="collection-cta">Vezi colecția →</span>
+        </div>
+      </div>
+      <div class="collection-card reveal reveal-delay-1">
+        <div class="collection-bg"></div>
+        <span class="collection-icon">👟</span>
+        <div class="collection-info">
+          <h3>Pantofi Bărbați</h3>
+          <p>Style și rezistență · 199 – 449 RON</p>
+          <span class="collection-cta">Vezi colecția →</span>
+        </div>
+      </div>
+      <div class="collection-card reveal reveal-delay-2">
+        <div class="collection-bg"></div>
+        <span class="collection-icon">👢</span>
+        <div class="collection-badge">Nou</div>
+        <div class="collection-info">
+          <h3>Ghete & Cizme</h3>
+          <p>Pentru orice sezon · 299 – 599 RON</p>
+          <span class="collection-cta">Vezi colecția →</span>
+        </div>
+      </div>
+      <div class="collection-card reveal reveal-delay-1">
+        <div class="collection-bg"></div>
+        <span class="collection-icon">🥿</span>
+        <div class="collection-info">
+          <h3>Sandale & Vară</h3>
+          <p>Ușurință și răcoare · 129 – 269 RON</p>
+          <span class="collection-cta">Vezi colecția →</span>
+        </div>
+      </div>
+      <div class="collection-card reveal reveal-delay-2">
+        <div class="collection-bg"></div>
+        <span class="collection-icon">👶</span>
+        <div class="collection-badge">-20%</div>
+        <div class="collection-info">
+          <h3>Copii & Junior</h3>
+          <p>Confort pentru cei mici · 89 – 219 RON</p>
+          <span class="collection-cta">Vezi colecția →</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUSE FEATURED -->
+<section id="produse" class="section">
+  <div class="container">
+    <div class="section-label reveal">
+      <div class="badge">Produse Recomandate</div>
+      <h2>Cele mai dorite modele</h2>
+      <p>Selecție curatoriată de bestseller-urile sezonului. Stoc limitat!</p>
+    </div>
+    <div class="products-tabs reveal">
+      <button class="tab-btn active">Toate</button>
+      <button class="tab-btn">Damă</button>
+      <button class="tab-btn">Bărbați</button>
+      <button class="tab-btn">Sport</button>
+      <button class="tab-btn">Reduceri</button>
+    </div>
+    <div class="products-grid">
+      <div class="product-card reveal">
+        <div class="product-image">
+          👠
+          <div class="product-wishlist">🤍</div>
+          <div class="product-tag new">Nou</div>
+        </div>
+        <div class="product-info">
+          <div class="product-brand">Eleganza</div>
+          <div class="product-name">Pantofi Stiletto Nappa</div>
+          <div class="product-colors">
+            <span class="color-dot" style="background:#1a1a1a;"></span>
+            <span class="color-dot" style="background:#8b4513;"></span>
+            <span class="color-dot" style="background:#c0392b;"></span>
+          </div>
+          <div class="product-price-row">
+            <div>
+              <span class="product-price">289 RON</span>
+            </div>
+            <button class="product-add">+</button>
+          </div>
+        </div>
+      </div>
+      <div class="product-card reveal reveal-delay-1">
+        <div class="product-image">
+          👟
+          <div class="product-wishlist">🤍</div>
+          <div class="product-tag sale">-25%</div>
+        </div>
+        <div class="product-info">
+          <div class="product-brand">Urban Step</div>
+          <div class="product-name">Sneakers Premium Canvas</div>
+          <div class="product-colors">
+            <span class="color-dot" style="background:#fff;border-color:#ccc;"></span>
+            <span class="color-dot" style="background:#2c3e50;"></span>
+            <span class="color-dot" style="background:#e74c3c;"></span>
+          </div>
+          <div class="product-price-row">
+            <div>
+              <span class="product-price">219 RON</span>
+              <span class="product-price-old">289 RON</span>
+            </div>
+            <button class="product-add">+</button>
+          </div>
+        </div>
+      </div>
+      <div class="product-card reveal reveal-delay-2">
+        <div class="product-image">
+          👞
+          <div class="product-wishlist">🤍</div>
+        </div>
+        <div class="product-info">
+          <div class="product-brand">Classico</div>
+          <div class="product-name">Oxford Bărbați Piele Naturală</div>
+          <div class="product-colors">
+            <span class="color-dot" style="background:#3d2b1f;"></span>
+            <span class="color-dot" style="background:#1a1a1a;"></span>
+          </div>
+          <div class="product-price-row">
+            <div>
+              <span class="product-price">349 RON</span>
+            </div>
+            <button class="product-add">+</button>
+          </div>
+        </div>
+      </div>
+      <div class="product-card reveal reveal-delay-3">
+        <div class="product-image">
+          👢
+          <div class="product-wishlist">🤍</div>
+          <div class="product-tag new">Nou</div>
+        </div>
+        <div class="product-info">
+          <div class="product-brand">Sole & Style</div>
+          <div class="product-name">Ghete Chelsea Piele Întoarsă</div>
+          <div class="product-colors">
+            <span class="color-dot" style="background:#5d4037;"></span>
+            <span class="color-dot" style="background:#263238;"></span>
+            <span class="color-dot" style="background:#b71c1c;"></span>
+          </div>
+          <div class="product-price-row">
+            <div>
+              <span class="product-price">389 RON</span>
+            </div>
+            <button class="product-add">+</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center; margin-top:48px;" class="reveal">
+      <a href="#colectii" class="btn btn-outline">Vezi toate produsele →</a>
+    </div>
+  </div>
+</section>
+
+<!-- BRANDURI -->
+<section id="branduri" class="section">
+  <div class="container">
+    <div class="brands-header reveal">
+      <div class="badge" style="background:rgba(200,151,58,0.15);color:var(--accent-light);border:1px solid rgba(200,151,58,0.25);">Parteneri & Branduri</div>
+      <h2>Branduri de top, prețuri corecte</h2>
+      <p style="color:rgba(255,255,255,0.45);">Colaborăm cu cele mai respectate mărci de încălțăminte din Europa</p>
+    </div>
+    <div class="brands-marquee-wrap">
+      <div class="brands-marquee" id="brands-marquee">
+        <div class="brand-item">Eleganza</div>
+        <div class="brand-item">Urban Step</div>
+        <div class="brand-item">Classico</div>
+        <div class="brand-item">NordWalk</div>
+        <div class="brand-item">SoleForce</div>
+        <div class="brand-item">Terraio</div>
+        <div class="brand-item">VelvetFoot</div>
+        <div class="brand-item">StepFlex</div>
+        <div class="brand-item">MilanoShoes</div>
+        <div class="brand-item">ArcaStep</div>
+        <!-- duplicate for seamless loop -->
+        <div class="brand-item">Eleganza</div>
+        <div class="brand-item">Urban Step</div>
+        <div class="brand-item">Classico</div>
+        <div class="brand-item">NordWalk</div>
+        <div class="brand-item">SoleForce</div>
+        <div class="brand-item">Terraio</div>
+        <div class="brand-item">VelvetFoot</div>
+        <div class="brand-item">StepFlex</div>
+        <div class="brand-item">MilanoShoes</div>
+        <div class="brand-item">ArcaStep</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROMO BANNER -->
+<section id="promo">
+  <div class="container">
+    <div class="promo-inner">
+      <div class="promo-text reveal">
+        <div class="badge" style="background:rgba(255,255,255,0.2);color:#fff;">Ofertă Limitată</div>
+        <h2>Reduceri de până la 40%<br>la colecția de Vară</h2>
+        <p>Nu rata ofertele de sezon. Stoc limitat — primii veniți, primii serviți. Valabil în magazin și online.</p>
+        <br>
+        <a href="#produse" class="btn btn-white">Profită de oferte →</a>
+      </div>
+      <div class="promo-badge-big reveal reveal-delay-2">-40%</div>
+    </div>
+  </div>
+</section>
+
+<!-- DESPRE NOI -->
+<section id="despre" class="section">
+  <div class="container">
+    <div class="despre-inner">
+      <div class="despre-visual reveal">
+        <div class="despre-photo"><span class="despre-photo-label">📷 Showroom</span></div>
+        <div class="despre-photo"><span class="despre-photo-label">📷 Echipă</span></div>
+        <div class="despre-photo"><span class="despre-photo-label">📷 Detalii</span></div>
+        <div class="despre-photo"><span class="despre-photo-label">📷 Colecție</span></div>
+      </div>
+      <div class="despre-content reveal reveal-delay-2">
+        <div class="badge">Povestea Noastră</div>
+        <h2>Din 2012, în inima Clujului</h2>
+        <p>Sole & Style s-a născut dintr-o pasiune simplă: convingerea că fiecare om merită să se simtă bine în propria piele — și în propriii pantofi. Am crescut de la un mic boutique pe Str. Memorandumului la unul dintre cele mai iubite magazine de încălțăminte din Cluj-Napoca.</p>
+        <div class="despre-features">
+          <div class="feature-item">
+            <div class="feature-icon">🏆</div>
+            <div class="feature-text">
+              <h4>Calitate garantată</h4>
+              <p>Fiecare produs trece prin controlul nostru de calitate înainte să ajungă la tine.</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">🧑‍💼</div>
+            <div class="feature-text">
+              <h4>Consultanță personalizată</h4>
+              <p>Echipa noastră de 8 specialiști te ajută să găsești modelul perfect pentru piciorul tău.</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">🌱</div>
+            <div class="feature-text">
+              <h4>Angajament sustenabil</h4>
+              <p>Colaborăm cu furnizori care respectă standarde etice și de mediu.</p>
+            </div>
+          </div>
+        </div>
+        <a href="#program" class="btn btn-primary">Vizitează-ne →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RECENZII -->
+<section id="recenzii" class="section">
+  <div class="container">
+    <div class="section-label reveal">
+      <div class="badge">Recenzii Clienți</div>
+      <h2>Ce spun clienții noștri</h2>
+      <p>Peste 9.800 de clienți mulțumiți. Iată câteva dintre poveștile lor.</p>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card reveal">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">„Am cumpărat o pereche de pantofi oxford pentru un interviu important și am primit nenumărate complimente. Calitatea pielii este excepțională, iar personalul m-a ajutat să aleg mărimea corectă. Cu siguranță revin!"</p>
+        <div class="review-author">
+          <div class="review-avatar av1">AM</div>
+          <div class="review-author-info">
+            <div class="review-author-name">Alexandru Moldovan</div>
+            <div class="review-author-label">Client fidel din 2019</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card reveal reveal-delay-1">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">„Cel mai bun magazin de pantofi din Cluj, fără nicio îndoială. Varietatea este uriașă, prețurile sunt corecte, iar echipa este extrem de amabilă și profesionistă. Ghetele pe care le-am luat arată superb și sunt incredibil de confortabile."</p>
+        <div class="review-author">
+          <div class="review-avatar av2">IP</div>
+          <div class="review-author-info">
+            <div class="review-author-name">Ioana Pop</div>
+            <div class="review-author-label">Cumpărătoare verificată</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card reveal reveal-delay-2">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">„Am comandat online și pantofii au ajuns a doua zi dimineața. Calitate excelentă, exact ca în poze — ba chiar mai frumoși în realitate. Returnarea e simplă și rapidă. O experiență de cumpărare de 10/10!"</p>
+        <div class="review-author">
+          <div class="review-avatar av3">RD</div>
+          <div class="review-author-info">
+            <div class="review-author-name">Radu Dumitriu</div>
+            <div class="review-author-label">Cumpărătoare online</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAM & CONTACT -->
+<section id="program" class="section">
+  <div class="container">
+    <div class="program-inner">
+      <div class="reveal">
+        <div class="badge" style="background:rgba(200,151,58,0.15);color:var(--accent-light);">Program de Funcționare</div>
+        <h2 style="color:#fff; margin-bottom:14px;">Când ne găsești</h2>
+        <p style="color:rgba(255,255,255,0.5); margin-bottom:32px;">Vino să probezi în magazin sau comandă online 24/7.</p>
+        <ul class="program-list">
+          <li class="program-row">
+            <span class="program-day">Luni – Vineri</span>
+            <span class="program-hours">10:00 – 20:00</span>
+          </li>
+          <li class="program-row">
+            <span class="program-day">Sâmbătă</span>
+            <span class="program-hours">10:00 – 19:00</span>
+          </li>
+          <li class="program-row">
+            <span class="program-day">Duminică</span>
+            <span class="program-hours">11:00 – 17:00</span>
+          </li>
+        </ul>
+      </div>
+      <div class="program-contact reveal reveal-delay-2">
+        <h3>Contactează-ne</h3>
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div>
+            <div class="contact-label">Adresă</div>
+            <div class="contact-value">Str. Memorandumului 18, Cluj-Napoca</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div>
+            <div class="contact-label">Telefon</div>
+            <div class="contact-value">+40 742 385 291</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">✉️</div>
+          <div>
+            <div class="contact-label">Email</div>
+            <div class="contact-value">contact@sole-style.ro</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🌐</div>
+          <div>
+            <div class="contact-label">Website</div>
+            <div class="contact-value">www.sole-style.ro</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HARTA -->
+<section id="harta" class="section-sm">
+  <div class="container">
+    <div class="section-label reveal">
+      <div class="badge">Locație</div>
+      <h2>Unde ne găsești</h2>
+      <p>Str. Memorandumului 18, în centrul orașului Cluj-Napoca. Parcare disponibilă în apropiere.</p>
+    </div>
+    <div class="map-container reveal">
+      <iframe
+        src="https://www.google.com/maps?q=46.7712,23.6236&z=15&output=embed"
+        width="100%" height="420" style="border:0;display:block;"
+        allowfullscreen="" loading="lazy"
+        title="Locație Sole &amp; Style Cluj">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section id="newsletter">
+  <div class="container">
+    <div class="newsletter-inner reveal">
+      <div class="badge" style="background:rgba(200,151,58,0.15);color:var(--accent-light);">Newsletter</div>
+      <h2>Fii primul care află</h2>
+      <p>Abonează-te pentru a primi ofertele exclusive, colecțiile noi și reducerile de sezon direct în inbox.</p>
+      <form class="newsletter-form" onsubmit="return false;">
+        <input type="email" placeholder="adresa@email.ro" autocomplete="email" />
+        <button type="submit" class="btn btn-primary">Abonează-te</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="nav-logo">Sole<span style="color:var(--accent);">&</span>Style</a>
+        <p>Magazin de încălțăminte premium în Cluj-Napoca. Din 2012, facem fiecare pas mai frumos.</p>
+        <div class="footer-social">
+          <a href="#" class="social-link" aria-label="Facebook">📘</a>
+          <a href="#" class="social-link" aria-label="Instagram">📸</a>
+          <a href="#" class="social-link" aria-label="TikTok">🎵</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Magazin</h4>
+        <ul class="footer-links">
+          <li><a href="#colectii">Colecții</a></li>
+          <li><a href="#produse">Produse Noi</a></li>
+          <li><a href="#produse">Reduceri</a></li>
+          <li><a href="#branduri">Branduri</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Informații</h4>
+        <ul class="footer-links">
+          <li><a href="#despre">Despre Noi</a></li>
+          <li><a href="#">Politica de Retur</a></li>
+          <li><a href="#">Livrare & Plată</a></li>
+          <li><a href="#">GDPR</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul class="footer-links">
+          <li><a href="#">📍 Str. Memorandumului 18</a></li>
+          <li><a href="#">📞 +40 742 385 291</a></li>
+          <li><a href="#">✉️ contact@sole-style.ro</a></li>
+          <li><a href="#program">⏰ Program magazin</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Sole & Style Cluj SRL · CUI: RO12345678 · RC: J12/1234/2012</p>
+      <p>Toate prețurile includ TVA · Design demo — date fictive</p>
+    </div>
+  </div>
+</footer>
+
+<!-- CART FAB -->
+<button class="cart-fab" aria-label="Coș cumpărături" title="Coș">
+  🛒
+  <span class="cart-count">0</span>
+</button>
+
+<script>
+  // NAV SCROLL BEHAVIOR
+  const nav = document.getElementById('main-nav');
+  const demoBannerHeight = document.getElementById('demo-banner').offsetHeight;
+
+  function handleNavScroll() {
+    if (window.scrollY > 60) {
+      nav.classList.remove('hero-transparent');
+      nav.classList.add('scrolled');
+      nav.style.top = '0';
+    } else {
+      nav.classList.add('hero-transparent');
+      nav.classList.remove('scrolled');
+      nav.style.top = demoBannerHeight + 'px';
+    }
+  }
+  window.addEventListener('scroll', handleNavScroll, { passive: true });
+  handleNavScroll();
+
+  // HAMBURGER
+  document.getElementById('hamburger').addEventListener('click', function () {
+    const links = document.querySelector('.nav-links');
+    const isOpen = links.style.display === 'flex';
+    links.style.display = isOpen ? 'none' : 'flex';
+    links.style.flexDirection = 'column';
+    links.style.position = 'absolute';
+    links.style.top = '100%';
+    links.style.left = '0';
+    links.style.right = '0';
+    links.style.background = 'rgba(255,255,255,0.98)';
+    links.style.backdropFilter = 'blur(12px)';
+    links.style.padding = '20px 24px';
+    links.style.boxShadow = '0 8px 32px rgba(0,0,0,0.12)';
+  });
+
+  // INTERSECTION OBSERVER — scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const revealObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        revealObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => revealObs.observe(el));
+
+  // COUNT-UP ANIMATION
+  function countUp(el) {
+    const target = parseInt(el.dataset.count, 10);
+    const duration = 1800;
+    const start = performance.now();
+    function step(now) {
+      const progress = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      el.textContent = Math.floor(eased * target).toLocaleString('ro-RO') + (target >= 1000 ? '+' : '');
+      if (progress < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  const counterEls = document.querySelectorAll('[data-count]');
+  const counterObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        countUp(e.target);
+        counterObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.5 });
+  counterEls.forEach(el => counterObs.observe(el));
+
+  // PRODUCT TABS
+  const tabBtns = document.querySelectorAll('.tab-btn');
+  tabBtns.forEach(btn => {
+    btn.addEventListener('click', function () {
+      tabBtns.forEach(b => b.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+
+  // CART FAB
+  let cartCount = 0;
+  const cartCountEl = document.querySelector('.cart-count');
+  document.querySelectorAll('.product-add').forEach(btn => {
+    btn.addEventListener('click', function () {
+      cartCount++;
+      cartCountEl.textContent = cartCount;
+      this.style.background = '#38a169';
+      setTimeout(() => { this.style.background = ''; }, 600);
+    });
+  });
+
+  // SMOOTH SCROLL for nav links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', function (e) {
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+</script>
+</body>
+</html>
